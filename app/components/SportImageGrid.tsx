@@ -8,8 +8,12 @@ type Props = {
   buttonLabel: string;
   buttonHref: string;
   heroImg: { src: string; pos?: string; mobilePos?: string };
-  images: { src: string; alt: string; pos?: string }[];
+  images: Tile[];
 };
+
+// wide – плочката заема целия екран и на компютър (за панорамни снимки)
+// mobileSrc – друга снимка за телефон, когато панорамата не се побира в изправен екран
+type Tile = { src: string; alt: string; pos?: string; wide?: boolean; mobileSrc?: string; mobilePos?: string };
 
 /**
  * Pinned scroll по модела на SIS Pitches, адаптиран за New Chance:
@@ -129,8 +133,8 @@ export default function SportImageGrid({ heading, buttonLabel, buttonHref, heroI
             ref={(el) => {
               tileRefs.current[i] = el;
             }}
-            className={`pin-grid__tile absolute top-0 h-screen w-full overflow-hidden will-change-transform lg:w-1/2 ${
-              i % 2 === 0 ? "left-0" : "left-0 lg:left-1/2"
+            className={`pin-grid__tile absolute top-0 left-0 h-screen w-full overflow-hidden will-change-transform ${
+              img.wide ? "" : i % 2 === 0 ? "lg:w-1/2" : "lg:left-1/2 lg:w-1/2"
             }`}
             style={
               {
@@ -141,14 +145,25 @@ export default function SportImageGrid({ heading, buttonLabel, buttonHref, heroI
               } as React.CSSProperties
             }
           >
+            {img.mobileSrc && (
+              <Image
+                src={img.mobileSrc}
+                alt={img.alt}
+                fill
+                loading={i < 2 ? "eager" : "lazy"}
+                sizes="100vw"
+                className="object-cover lg:hidden"
+                style={{ objectPosition: img.mobilePos }}
+              />
+            )}
             <Image
               src={img.src}
               alt={img.alt}
               fill
               priority={i < 2}
               loading={i < 2 ? "eager" : "lazy"}
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
+              sizes={img.wide ? "100vw" : "(min-width: 1024px) 50vw, 100vw"}
+              className={`object-cover ${img.mobileSrc ? "hidden lg:block" : ""}`}
               style={{ objectPosition: img.pos }}
             />
             <div className="absolute inset-0 bg-black/60" />
@@ -156,13 +171,14 @@ export default function SportImageGrid({ heading, buttonLabel, buttonHref, heroI
         ))}
 
         <div className="pointer-events-none absolute inset-x-0 top-0 z-40 mx-auto flex h-screen w-full flex-col items-center justify-center gap-8 px-6 text-center text-white xl:w-10/12">
-          <h2
+          {/* h1 на началната страница – името на фирмата е основната ключова дума за Google */}
+          <h1
             className="heading-xl flex w-full justify-center gap-x-[0.25em] uppercase xl:text-[180px] xl:leading-[152px]"
             style={{ fontSize: "min(15vw, 180px)" }}
           >
-            <span>{heading[0]}</span>
+            <span>{heading[0]}</span>{" "}
             <span>{heading[1]}</span>
-          </h2>
+          </h1>
           <a
             href={buttonHref}
             className="group pointer-events-auto inline-flex items-center gap-4 bg-evergreen py-1.5 pl-6 pr-1.5 text-sm font-semibold uppercase tracking-wider text-midnight shadow-lg shadow-black/20 transition-colors duration-300 hover:bg-white"

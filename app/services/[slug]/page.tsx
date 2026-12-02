@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import ContactCta from "../../components/ContactCta";
-import { COMPANY, SERVICES } from "../../data/site";
+import { SERVICES } from "../../data/site";
+import { pageMetadata } from "../../data/seo";
 
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
@@ -13,7 +14,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/services/[slug]">) {
   const { slug } = await params;
   const service = SERVICES.find((s) => s.slug === slug);
-  return { title: service ? `${service.title} | ${COMPANY}` : COMPANY };
+  if (!service) return {};
+  return pageMetadata({
+    title: service.title,
+    description: service.intro === service.short ? service.intro : `${service.intro} ${service.short}`,
+    path: `/services/${service.slug}`,
+  });
 }
 
 export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {

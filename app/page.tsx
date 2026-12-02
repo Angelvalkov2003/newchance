@@ -6,7 +6,7 @@ import Footer from "./components/Footer";
 import ContactCta from "./components/ContactCta";
 import ServiceCards from "./components/ServiceCards";
 import Image from "next/image";
-import { COMPANY, HOME_IMAGES, INTRO, TAGLINE } from "./data/site";
+import { ABOUT, HOME_IMAGES, TAGLINE } from "./data/site";
 
 const BASE = "https://www.sispitches.com";
 const UP = `${BASE}/wp-content/uploads`;
@@ -157,15 +157,16 @@ export default function Home() {
         <section className="bg-white py-24">
           <div className="mx-auto grid max-w-[1600px] gap-12 px-6 xl:grid-cols-12 xl:px-15">
             <div className="xl:col-span-5">
-              <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-sis-purple">{COMPANY}</p>
+              <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-sis-purple">За нас</p>
               <h2 className="heading-lg text-sis-purple">{TAGLINE}</h2>
             </div>
             <div className="flex flex-col gap-5 text-lg text-neutral-700 xl:col-span-6 xl:col-start-7 xl:pt-10">
-              {INTRO.map((p) => (
+              {ABOUT.map((p) => (
                 <p key={p}>{p}</p>
               ))}
-              <div className="pt-4">
-                <Link href="/services" className="btn">Всички услуги <Arrow /></Link>
+              <div className="flex flex-wrap gap-4 pt-4">
+                <Link href="/projects" className="btn">Нашият опит <Arrow /></Link>
+                <Link href="/services" className="btn btn--outline">Всички услуги</Link>
               </div>
             </div>
           </div>

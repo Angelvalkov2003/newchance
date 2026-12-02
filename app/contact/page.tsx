@@ -1,8 +1,13 @@
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import { COMPANY, CONTACT_CTA, EMAIL, PHONES } from "../data/site";
+import { CONTACT_CTA, EMAIL, PHONES } from "../data/site";
+import { pageMetadata } from "../data/seo";
 
-export const metadata = { title: `Контакти | ${COMPANY}` };
+export const metadata = pageMetadata({
+  title: "Контакти",
+  description: "Свържете се с New Chance за спортни терени, строителство, ремонти и сделки с недвижими имоти – телефон и имейл.",
+  path: "/contact",
+});
 
 export default function Contact() {
   return (

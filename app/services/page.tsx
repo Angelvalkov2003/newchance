@@ -3,8 +3,14 @@ import Footer from "../components/Footer";
 import ContactCta from "../components/ContactCta";
 import ServiceCards from "../components/ServiceCards";
 import { COMPANY, INTRO, TAGLINE } from "../data/site";
+import { pageMetadata } from "../data/seo";
 
-export const metadata = { title: `Услуги | ${COMPANY}` };
+export const metadata = pageMetadata({
+  title: "Услуги",
+  description:
+    "Услугите на New Chance: спортни терени, строителство, ремонти, изолации, настилки и асфалтиране, дворове и огради, земни работи, доставка на материали и недвижими имоти.",
+  path: "/services",
+});
 
 export default function Services() {
   return (
